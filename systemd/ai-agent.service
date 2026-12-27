@@ -1,0 +1,15 @@
+[Unit]
+Description=AI agent for Kali Linux
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/ai-agent
+ExecStart=/usr/bin/python3 -m ai_agent.service
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=%h/.Xauthority
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
